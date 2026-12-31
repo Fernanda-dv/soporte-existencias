@@ -1,6 +1,6 @@
 # Dependencias directas (todas open source). Para regenerar requirements.txt con versiones y hashes:
 #   pip install pip-tools && pip-compile --generate-hashes --strip-extras requirements.in
-Django==6.1.1                 # BSD-3-Clause
+Django==6.1.4                 # BSD-3-Clause
 django-environ==0.14.0        # MIT   - configuración por variables de entorno
 django-jazzmin==3.0.5         # MIT   - tema del panel de administración
 django-axes==8.3.1            # MIT   - bloqueo de fuerza bruta en el login

@@ -38,7 +38,7 @@ necesario para publicar en **https://soporte.maiproject.cl**.
 | 13 | JavaScript en línea | `onchange="this.form.submit()"` (incompatible con CSP); `innerHTML` con mensajes en el lector | `tabla.js` y nodos DOM |
 | 14 | Dependencias | Sin hashes; DRF, Pillow y psycopg2-binary sin uso | `requirements.txt` con versión **y hash**; psycopg 3; sin paquetes sobrantes |
 | 15 | Ejecución | — | `Dockerfile`: Python 3.13 slim, usuario sin privilegios (UID 10001), Gunicorn y WhiteNoise |
-| 16 | Pruebas | Vacías | 13 pruebas: permisos, datos inválidos, exportaciones y fórmulas |
+| 16 | Pruebas | Vacías | 14 pruebas: permisos, datos inválidos, exportaciones y fórmulas |
 
 `pip-audit`: sin vulnerabilidades conocidas. Todas las dependencias son open source (BSD, MIT, LGPL, Apache).
 
@@ -56,5 +56,5 @@ necesario para publicar en **https://soporte.maiproject.cl**.
 python -m venv venv && . venv/bin/activate          # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 cd backend && python manage.py migrate && python manage.py runserver
-python manage.py test                               # 13 pruebas
+python manage.py test                               # 14 pruebas
 ```

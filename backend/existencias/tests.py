@@ -1,7 +1,8 @@
 import csv
 import io
 
-from django.test import TestCase, override_settings
+import django
+from django.test import SimpleTestCase, TestCase, override_settings
 from django.urls import reverse
 from openpyxl import load_workbook
 
@@ -21,6 +22,12 @@ PRUEBAS = dict(
         "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
     },
 )
+
+
+class DependenciasTests(SimpleTestCase):
+    def test_django_no_baja_del_piso_de_seguridad(self):
+        # CVE-2026-132092 (inyección SQL) y otros avisos corregidos en 6.1.4.
+        self.assertGreaterEqual(django.VERSION[:3], (6, 1, 4))
 
 
 class CeldaSeguraTests(TestCase):
